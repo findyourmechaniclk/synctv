@@ -262,6 +262,12 @@ jobs:
         with:
           toolchain: nightly-2026-11-11
 
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+          cache-workspace-crates: true
+
       - name: Install cargo-audit
         run: make install-cargo-audit
 
@@ -284,6 +290,12 @@ jobs:
         uses: dtolnay/rust-toolchain@master
         with:
           toolchain: nightly-2026-11-11
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+          cache-workspace-crates: true
 
       - name: Install cargo-deny
         run: make install-cargo-deny
